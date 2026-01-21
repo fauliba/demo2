@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Semester Pendek - ITB Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Inria+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: rgb(0, 106, 255);
+            --secondary-blue: #2d4a7c;
+            --accent-blue: #4299e1;
+            --light-blue: #90cdf4;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --info: #3182ce;
+            --purple: #805ad5;
+            --pink: #d53f8c;
+            --light-bg: #f0f1f3;
+            --white: #ffffff;
+            --gray-100: #f7fafc;
+            --gray-200: #edf2f7;
+            --gray-300: #e2e8f0;
+            --gray-400: #cbd5e0;
+            --gray-500: #a0aec0;
+            --gray-600: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --gray-900: #1a202c;
+            --text-dark: #262d33;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            height: 67px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-image {
+            width: 30px;
+            height: 30px;
+            border-radius: 15%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            color: white;
+            font-family: 'Inria Serif', serif;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            margin: 0 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .search-bar:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .search-bar:focus-within {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+        }
+        
+        .search-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding: 6px 12px;
+            font-size: 14px;
+            color: white;
+            outline: none;
+        }
+        
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-bar i {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+        }
+        
+        .navbar-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .navbar-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            position: relative;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-icon:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background-color: var(--danger);
+            color: white;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background-color: var(--success);
+            color: white;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .notification-dropdown, .message-dropdown {
+            position: absolute;
+            top: 55px;
+            right: 0;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            width: 320px;
+            z-index: 1001;
+            display: none;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .notification-dropdown.active, .message-dropdown.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dropdown-header {
+            padding: 18px 20px;
+            background-color: var(--primary-blue);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dropdown-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .dropdown-header a {
+            color: var(--light-blue);
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .dropdown-header a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .dropdown-content {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .dropdown-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .notification-icon-bg {
+            background-color: rgba(66, 153, 225, 0.15);
+            color: var(--accent-blue);
+        }
+        
+        .message-icon-bg {
+            background-color: rgba(56, 161, 105, 0.15);
+            color: var(--success);
+        }
+        
+        .dropdown-item-content h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+        
+        .dropdown-item-content p {
+            font-size: 13px;
+            color: var(--gray-600);
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+        
+        .dropdown-item-content span {
+            font-size: 11px;
+            color: var(--gray-500);
+        }
+        
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .user-section:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-info-small {
+            text-align: right;
+        }
+        
+        .user-info-small p:first-child {
+            font-size: 10px;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .user-info-small p:last-child {
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .user-avatar-small {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--purple) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Sidebar Styles - SAMA DENGAN DATA DIRI */
+        .sidebar {
+            width: 231px;
+            background-color: var(--white);
+            border-right: 1px solid var(--gray-300);
+            margin-top: 67px;
+            padding: 20px 15px;
+            position: fixed;
+            height: calc(100vh - 67px);
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            z-index: 999;
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: 10px;
+        }
+        
+        .sidebar-header {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-300);
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-menu {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(26, 54, 93, 0.2);
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .menu-section {
+            margin-bottom: 25px;
+        }
+        
+        .menu-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-family: 'Inria Serif', serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-left: 5px;
+            border-left: 3px solid var(--accent-blue);
+        }
+        
+        .menu-list {
+            list-style: none;
+        }
+        
+        .menu-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-family: 'Inria Serif', serif;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+        
+        .menu-item:hover {
+            background-color: var(--gray-100);
+            color: var(--primary-blue);
+            transform: translateX(3px);
+        }
+        
+        .menu-item.active {
+            background: linear-gradient(135deg, rgba(66, 153, 225, 0.1) 0%, rgba(26, 54, 93, 0.1) 100%);
+            color: var(--primary-blue);
+            font-weight: 700;
+            border-left: 3px solid var(--accent-blue);
+        }
+        
+        .menu-item i {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+        
+        .menu-item.active i {
+            color: var(--accent-blue);
+        }
+        
+        .submenu {
+            list-style: none;
+            margin-left: 15px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .submenu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .submenu-item {
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inria Serif', serif;
+            color: var(--gray-600);
+            font-weight: 400;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .submenu-item a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            width: 100%;
+        }
+        
+        .submenu-item:hover {
+            background-color: var(--gray-100);
+            color: var(--primary-blue);
+            padding-left: 18px;
+        }
+        
+        .submenu-item.active {
+            background-color: var(--gray-100);
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        /* Submenu item dengan nested menu */
+        .submenu-item.with-nested {
+            padding-right: 10px;
+            display: block;
+        }
+        
+        .submenu-item.with-nested > div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        /* Nested Submenu untuk MBKM */
+        .nested-submenu {
+            list-style: none;
+            margin-left: 25px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            display: none;
+            border-left: 2px solid var(--gray-300);
+            padding-left: 10px;
+            background-color: var(--white);
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .nested-submenu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .nested-submenu-item {
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-bottom: 3px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inria Serif', serif;
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+        
+        .nested-submenu-item a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+        
+        .nested-submenu-item:hover {
+            background-color: var(--gray-100);
+            color: var(--primary-blue);
+        }
+        
+        .nested-submenu-item.active {
+            background-color: rgba(66, 153, 225, 0.1);
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        /* Icon untuk dropdown */
+        .submenu-toggle {
+            font-size: 10px;
+            color: var(--gray-500);
+            transition: transform 0.3s ease;
+            margin-left: 5px;
+        }
+        
+        .mbkm-toggle {
+            font-size: 10px;
+            color: var(--gray-500);
+            transition: transform 0.3s ease;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+        
+        .menu-item.active .submenu-toggle,
+        .submenu-item.active .mbkm-toggle {
+            color: var(--accent-blue);
+        }
+        
+        /* Main Content Styles - DIUBAH UNTUK PENDATAFTARAN SP */
+        .main-content {
+            flex: 1;
+            padding: 90px 30px 30px 30px;
+            margin-left: 231px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: var(--primary-blue);
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .user-card {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gray-100) 100%);
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--gray-200);
+            transition: transform 0.3s ease;
+        }
+        
+        .user-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .user-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(66, 153, 225, 0.3);
+        }
+        
+        .user-details h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: var(--gray-900);
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .user-details p {
+            font-size: 14px;
+            color: var(--gray-600);
+            font-family: 'Times New Roman', serif;
+        }
+        
+        /* Student Name Banner */
+        .student-banner {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--gray-200);
+            border-left: 6px solid var(--primary-blue);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .student-banner:hover {
+            transform: translateY(-3px);
+        }
+        
+        .student-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-family: 'Roboto', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Alert Box */
+        .alert-box {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--danger);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .alert-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .alert-icon {
+            font-size: 60px;
+            color: var(--danger);
+            margin-bottom: 20px;
+        }
+        
+        .alert-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--danger);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .alert-subtitle {
+            font-size: 18px;
+            color: var(--gray-700);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        /* Data Table */
+        .data-table-container {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 30px;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .table-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .entries-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+        
+        .entries-select {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--gray-300);
+            background-color: var(--white);
+            color: var(--gray-700);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            font-weight: 600;
+            text-align: left;
+            padding: 16px 20px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .data-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-700);
+        }
+        
+        .data-table tr:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--gray-500);
+            font-size: 16px;
+        }
+        
+        .no-data i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+            color: var(--gray-400);
+        }
+        
+        /* Table Pagination */
+        .table-pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .pagination-info {
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+        
+        .pagination-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .pagination-btn {
+            padding: 8px 16px;
+            background-color: var(--gray-100);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .pagination-btn:hover {
+            background-color: var(--gray-200);
+        }
+        
+        .pagination-btn:disabled {
+            color: var(--gray-400);
+            cursor: not-allowed;
+        }
+        
+        .pagination-btn.active {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--primary-blue) 100%);
+            color: white;
+            border: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray-600);
+            font-size: 14px;
+            border-top: 1px solid var(--gray-300);
+            margin-top: 30px;
+        }
+        
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 350px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        .notification-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .notification-icon {
+            font-size: 24px;
+        }
+        
+        .notification-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .notification-content p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .close-notification {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        .close-notification:hover {
+            opacity: 1;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .search-bar {
+                max-width: 350px;
+                margin: 0 20px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .search-bar {
+                display: none;
+            }
+            
+            .navbar-icons {
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: static;
+                height: auto;
+                margin-top: 67px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .user-card, .student-banner, .alert-box {
+                margin-top: 15px;
+                width: 100%;
+            }
+            
+            .alert-title {
+                font-size: 28px;
+            }
+            
+            .student-name {
+                font-size: 26px;
+            }
+            
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .entries-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .notification-dropdown, .message-dropdown {
+                width: 280px;
+                right: -50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .alert-title {
+                font-size: 24px;
+            }
+            
+            .student-name {
+                font-size: 22px;
+            }
+            
+            .alert-subtitle {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo-section">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.p-4aEYAAatmMvMknoOVgfAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo ITB" class="logo-image">
+                <span class="logo-text">SIAKAD ITB</span>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Cari teman, mata kuliah, atau informasi...">
+            </div>
+            
+            <!-- Navbar Icons -->
+            <div class="navbar-icons">
+                <!-- Notification Icon -->
+                <div class="navbar-icon" id="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <div class="notification-badge">3</div>
+                    <div class="notification-dropdown" id="notification-dropdown">
+                        <div class="dropdown-header">
+                            <h4>Notifikasi</h4>
+                            <a href="#" id="mark-all-read">Tandai semua terbaca</a>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="dropdown-item">
+                                <div class="dropdown-icon notification-icon-bg">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h5>Masa Pendaftaran SP</h5>
+                                    <p>Pendaftaran Semester Pendek akan dibuka pada Januari 2024</p>
+                                    <span>3 hari yang lalu</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-item">
+                                <div class="dropdown-icon notification-icon-bg">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h5>Pembayaran Semester Pendek</h5>
+                                    <p>Info pembayaran untuk semester pendek akan diumumkan segera</p>
+                                    <span>1 minggu yang lalu</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-item">
+                                <div class="dropdown-icon notification-icon-bg">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h5>Pengumuman Akademik</h5>
+                                    <p>Jadwal akademik semester genap 2023/2024 telah dirilis</p>
+                                    <span>2 minggu yang lalu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Message Icon -->
+                <div class="navbar-icon" id="message-icon">
+                    <i class="fas fa-envelope"></i>
+                    <div class="message-badge">5</div>
+                    <div class="message-dropdown" id="message-dropdown">
+                        <div class="dropdown-header">
+                            <h4>Pesan</h4>
+                            <a href="#" id="view-all-messages">Lihat semua</a>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="dropdown-item">
+                                <div class="dropdown-icon message-icon-bg">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h5>Dosen Wali</h5>
+                                    <p>Informasi tentang pendaftaran SP akan diumumkan sesuai kalender akademik</p>
+                                    <span>4 hari yang lalu</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-item">
+                                <div class="dropdown-icon message-icon-bg">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h5>Ketua Kelas</h5>
+                                    <p>Rapat informasi tentang semester pendek akan dilaksanakan minggu depan</p>
+                                    <span>1 minggu yang lalu</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-item">
+                                <div class="dropdown-icon message-icon-bg">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h5>Administrasi</h5>
+                                    <p>Pastikan administrasi anda lengkap sebelum pendaftaran semester pendek</p>
+                                    <span>2 minggu yang lalu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Settings Icon -->
+                <div class="navbar-icon" id="settings-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+            </div>
+            
+            <!-- User Section -->
+            <div class="user-section" id="user-menu">
+                <div class="user-info-small">
+                    <p>Mahasiswa</p>
+                    <p>Naghsa</p>
+                </div>
+                <div class="user-avatar-small">NA</div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Sidebar dengan Menu yang SAMA dengan Data Diri -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="dashboard-menu">
+                    <a href="dashboard.html" style="text-decoration: none; color: inherit;">
+                        <span><i class="fas fa-tachometer-alt"></i> Dashboard</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-title">Data Diri</div>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a href="data diri.html" style="text-decoration: none; color: inherit; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                            <span><i class="fas fa-user-circle"></i> Data Diri</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-title">Akademik</div>
+                <ul class="menu-list">
+                    <li class="menu-item" id="akademik-menu">
+                        <div style="text-decoration: none; color: inherit; display: flex; justify-content: space-between; align-items: center; width: 100%; cursor: pointer;">
+                            <span><i class="fas fa-graduation-cap"></i> Akademik</span>
+                            <i class="fas fa-chevron-down submenu-toggle"></i>
+                        </div>
+                        <ul class="submenu" id="akademik-submenu">
+                            <li class="submenu-item">
+                                <a href="pengajuan krs.html">
+                                    <i class="fas fa-file-import"></i> Pengajuan KRS
+                                </a>
+                            </li>
+                            <li class="submenu-item active">
+                                <a href="pendaftaran sp.html" style="text-decoration: none; color: inherit; display: block;">
+                                    <i class="fas fa-edit"></i> Pendaftaran SP
+                                </a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="lihat krs.html">
+                                    <i class="fas fa-eye"></i> Lihat KRS
+                                </a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="rekap absensi.html">
+                                    <i class="fas fa-clipboard-list"></i> Rekap Absen Kuliah
+                                </a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="lihat khs.html">
+                                    <i class="fas fa-chart-bar"></i> Lihat KHS
+                                </a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="sejarah nilai.html">
+                                    <i class="fas fa-history"></i> Sejarah Nilai
+                                </a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="jadwal ujian.html">
+                                    <i class="fas fa-calendar-check"></i> Jadwal Ujian
+                                </a>
+                            </li>
+                            
+                            <!-- Menu MBKM dengan nested submenu - SAMA DENGAN DATA DIRI -->
+                            <li class="submenu-item with-nested" id="program-mbkm-menu">
+                                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; cursor: pointer;">
+                                    <a href="program_mbkm.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                                        <i class="fas fa-globe-asia"></i> Program MBKM
+                                    </a>
+                                    <i class="fas fa-chevron-right mbkm-toggle"></i>
+                                </div>
+                                <!-- Nested Submenu untuk MBKM -->
+                                <ul class="nested-submenu" id="mbkm-submenu">
+                                    <li class="nested-submenu-item">
+                                        <a href="pendaftaran mbkm.html">
+                                            <i class="fas fa-paper-plane"></i> Pendaftaran MBKM
+                                        </a>
+                                    </li>
+                                    <li class="nested-submenu-item">
+                                        <a href="riwayat pendaftaran.html">
+                                            <i class="fas fa-history"></i> Riwayat Pendaftaran
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Menu Layanan Lain -->
+            <div class="menu-section">
+                <div class="menu-title">Layanan Lain</div>
+                <ul class="menu-list">
+                    <li class="menu-item" id="layanan-menu">
+                        <div style="text-decoration: none; color: inherit; display: flex; justify-content: space-between; align-items: center; width: 100%; cursor: pointer;">
+                            <span><i class="fas fa-concierge-bell"></i> Layanan Lain</span>
+                            <i class="fas fa-chevron-down submenu-toggle"></i>
+                        </div>
+                        <ul class="submenu" id="layanan-submenu">
+                            <li class="submenu-item">
+                                <a href="kalender akademik.html">
+                                    <i class="fas fa-calendar-alt"></i> Kalender Akademik
+                                </a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="validasi anbensi.html">
+                                    <i class="fas fa-clipboard-check"></i> Validasi Absensi
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Main Content - DIUBAH UNTUK PENDATAFTARAN SP -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Riwayat Pendaftaran Semester Pendek</h1>
+                <div class="user-card">
+                    <div class="user-avatar">NA</div>
+                    <div class="user-details">
+                        <h3>NAGHSA ARRIVA PUJI ASTUTI</h3>
+                        <p>23-0101-347 - Semester 5</p>
+                        <p>Institut Teknologi dan Bisnis Tuban</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Student Name Banner -->
+            <div class="student-banner">
+                <div class="student-name">Sipaul Umam</div>
+            </div>
+            
+            <!-- Alert Box -->
+            <div class="alert-box">
+                <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h1 class="alert-title">Alert! TIDAK MASA PENDAFTARAN SEMESTER PENDEK</h1>
+                <p class="alert-subtitle">
+                    Pendaftaran Semester Pendek untuk periode saat ini telah ditutup. 
+                    Silakan menunggu pengumuman jadwal pendaftaran semester pendek berikutnya.
+                </p>
+            </div>
+            
+            <!-- Data Table -->
+            <div class="data-table-container">
+                <div class="table-header">
+                    <div class="table-title">Riwayat Pendaftaran Semester Pendek</div>
+                    <div class="entries-info">
+                        <span>Show</span>
+                        <select class="entries-select">
+                            <option>10 entries</option>
+                            <option>25 entries</option>
+                            <option>50 entries</option>
+                            <option>100 entries</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">No</th>
+                            <th>Semester</th>
+                            <th>Total SKS</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data kosong sesuai dengan gambar -->
+                        <tr>
+                            <td colspan="4" class="no-data">
+                                <i class="fas fa-database"></i>
+                                No data available in table
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Table Pagination -->
+                <div class="table-pagination">
+                    <div class="pagination-info">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" disabled>Previous</button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn" disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2023 Sistem Informasi Akademik ITB Tuban. Halaman Pendaftaran Semester Pendek</p>
+                <p style="font-size: 12px; margin-top: 5px; color: var(--gray-500);">Status: Masa Pendaftaran Ditutup - Update terakhir: 15 November 2023</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notification-toast">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-content">
+            <h4 id="notification-title">Pemberitahuan</h4>
+            <p id="notification-message">Pesan notifikasi akan muncul di sini</p>
+        </div>
+        <div class="close-notification" id="close-notification">&times;</div>
+    </div>
+
+    <script>
+        // Notification functionality
+        const notificationToast = document.getElementById('notification-toast');
+        const notificationTitle = document.getElementById('notification-title');
+        const notificationMessage = document.getElementById('notification-message');
+        const closeNotification = document.getElementById('close-notification');
+        
+        function showNotification(title, message) {
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            notificationToast.classList.add('show');
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                notificationToast.classList.remove('show');
+            }, 5000);
+        }
+        
+        closeNotification.addEventListener('click', function() {
+            notificationToast.classList.remove('show');
+        });
+        
+        // Navbar dropdown functionality
+        const notificationIcon = document.getElementById('notification-icon');
+        const notificationDropdown = document.getElementById('notification-dropdown');
+        const messageIcon = document.getElementById('message-icon');
+        const messageDropdown = document.getElementById('message-dropdown');
+        const markAllRead = document.getElementById('mark-all-read');
+        
+        // Toggle notification dropdown
+        notificationIcon.addEventListener('click', function(e) {
+            e.stopPropagation();
+            notificationDropdown.classList.toggle('active');
+            messageDropdown.classList.remove('active');
+        });
+        
+        // Toggle message dropdown
+        messageIcon.addEventListener('click', function(e) {
+            e.stopPropagation();
+            messageDropdown.classList.toggle('active');
+            notificationDropdown.classList.remove('active');
+        });
+        
+        // Mark all notifications as read
+        markAllRead.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Update badge count
+            const badge = notificationIcon.querySelector('.notification-badge');
+            badge.textContent = '0';
+            badge.style.backgroundColor = 'var(--gray-500)';
+            
+            // Show notification
+            showNotification('Notifikasi', 'Semua notifikasi telah ditandai sebagai terbaca.');
+            
+            // Close dropdown
+            notificationDropdown.classList.remove('active');
+        });
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function() {
+            notificationDropdown.classList.remove('active');
+            messageDropdown.classList.remove('active');
+        });
+        
+        // Prevent dropdowns from closing when clicking inside them
+        notificationDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        messageDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Settings icon click
+        document.getElementById('settings-icon').addEventListener('click', function() {
+            showNotification('Pengaturan', 'Menu pengaturan akan segera tersedia.');
+        });
+        
+        // User menu click
+        document.getElementById('user-menu').addEventListener('click', function() {
+            showNotification('Profil', 'Membuka halaman profil pengguna...');
+        });
+        
+        // Search functionality
+        const searchInput = document.querySelector('.search-bar input');
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    showNotification('Pencarian', `Mencari: "${query}"`);
+                    this.value = '';
+                }
+            }
+        });
+        
+        // SIDEBAR FUNCTIONALITY - SAMA DENGAN DATA DIRI
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle akademik menu
+            const akademikMenu = document.getElementById('akademik-menu');
+            const akademikSubmenu = document.getElementById('akademik-submenu');
+            const akademikToggleIcon = akademikMenu.querySelector('.submenu-toggle');
+            
+            akademikMenu.addEventListener('click', function(e) {
+                // Hanya trigger jika bukan klik pada nested menu
+                if (!e.target.closest('.submenu') && !e.target.closest('.nested-submenu')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Toggle current submenu
+                    akademikSubmenu.classList.toggle('active');
+                    
+                    // Rotate toggle icon
+                    if (akademikSubmenu.classList.contains('active')) {
+                        akademikToggleIcon.classList.remove('fa-chevron-down');
+                        akademikToggleIcon.classList.add('fa-chevron-up');
+                    } else {
+                        akademikToggleIcon.classList.remove('fa-chevron-up');
+                        akademikToggleIcon.classList.add('fa-chevron-down');
+                        
+                        // Tutup juga nested submenu jika ada
+                        const nestedSubmenus = document.querySelectorAll('.nested-submenu');
+                        nestedSubmenus.forEach(submenu => {
+                            submenu.classList.remove('active');
+                            const toggleIcon = submenu.previousElementSibling?.querySelector('.mbkm-toggle');
+                            if (toggleIcon) {
+                                toggleIcon.classList.remove('fa-chevron-down');
+                                toggleIcon.classList.add('fa-chevron-right');
+                            }
+                        });
+                    }
+                }
+            });
+
+            // Toggle MBKM nested menu
+            const programMbkmMenu = document.getElementById('program-mbkm-menu');
+            
+            if (programMbkmMenu) {
+                programMbkmMenu.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Pastikan parent menu akademik terbuka
+                    if (!akademikSubmenu.classList.contains('active')) {
+                        akademikSubmenu.classList.add('active');
+                        akademikToggleIcon.classList.remove('fa-chevron-down');
+                        akademikToggleIcon.classList.add('fa-chevron-up');
+                    }
+                    
+                    const mbkmSubmenu = document.getElementById('mbkm-submenu');
+                    const mbkmToggleIcon = this.querySelector('.mbkm-toggle');
+                    
+                    if (mbkmSubmenu) {
+                        // Toggle nested submenu
+                        mbkmSubmenu.classList.toggle('active');
+                        
+                        // Rotate toggle icon
+                        if (mbkmSubmenu.classList.contains('active')) {
+                            mbkmToggleIcon.classList.remove('fa-chevron-right');
+                            mbkmToggleIcon.classList.add('fa-chevron-down');
+                        } else {
+                            mbkmToggleIcon.classList.remove('fa-chevron-down');
+                            mbkmToggleIcon.classList.add('fa-chevron-right');
+                        }
+                    }
+                    
+                    // Cegah event bubbling
+                    e.stopPropagation();
+                });
+            }
+
+            // Toggle layanan menu
+            const layananMenu = document.getElementById('layanan-menu');
+            const layananSubmenu = document.getElementById('layanan-submenu');
+            const layananToggleIcon = layananMenu.querySelector('.submenu-toggle');
+            
+            layananMenu.addEventListener('click', function(e) {
+                // Hanya trigger jika bukan klik pada submenu
+                if (!e.target.closest('.submenu')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Toggle current submenu
+                    layananSubmenu.classList.toggle('active');
+                    
+                    // Rotate toggle icon
+                    if (layananSubmenu.classList.contains('active')) {
+                        layananToggleIcon.classList.remove('fa-chevron-down');
+                        layananToggleIcon.classList.add('fa-chevron-up');
+                    } else {
+                        layananToggleIcon.classList.remove('fa-chevron-up');
+                        layananToggleIcon.classList.add('fa-chevron-down');
+                    }
+                }
+            });
+
+            // Close all submenus when clicking outside sidebar
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.sidebar')) {
+                    // Tutup semua submenu
+                    const allSubmenus = document.querySelectorAll('.submenu, .nested-submenu');
+                    allSubmenus.forEach(submenu => {
+                        submenu.classList.remove('active');
+                    });
+                    
+                    // Reset semua icon toggle
+                    const allToggleIcons = document.querySelectorAll('.submenu-toggle, .mbkm-toggle');
+                    allToggleIcons.forEach(icon => {
+                        icon.classList.remove('fa-chevron-up', 'fa-chevron-down');
+                        if (icon.classList.contains('submenu-toggle')) {
+                            icon.classList.add('fa-chevron-down');
+                        } else if (icon.classList.contains('mbkm-toggle')) {
+                            icon.classList.add('fa-chevron-right');
+                        }
+                    });
+                }
+            });
+
+            // Cegah submenu tertutup saat mengklik di dalamnya
+            document.querySelectorAll('.submenu, .nested-submenu').forEach(menu => {
+                menu.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+
+            // Set active menu item based on current page
+            function setActiveMenu() {
+                // Highlight Pendaftaran SP as active
+                document.querySelectorAll('.submenu-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                const currentItem = document.querySelector('a[href="pendaftaran_sp.html"]');
+                if (currentItem) {
+                    const parentItem = currentItem.closest('.submenu-item');
+                    if (parentItem) {
+                        parentItem.classList.add('active');
+                    }
+                }
+            }
+
+            // Initialize
+            setActiveMenu();
+        });
+        
+        // Navigation function
+        function navigateTo(page) {
+            showNotification('Navigasi', `Membuka halaman ${page.replace('-', ' ')}`);
+        }
+        
+        // Show welcome notification
+        setTimeout(() => {
+            showNotification('Pendaftaran SP', 'Masa pendaftaran semester pendek saat ini telah ditutup.');
+        }, 1000);
+        
+        // Add effect to alert box
+        const alertBox = document.querySelector('.alert-box');
+        alertBox.addEventListener('mouseenter', function() {
+            this.style.boxShadow = '0 12px 30px rgba(229, 62, 62, 0.15)';
+        });
+        
+        alertBox.addEventListener('mouseleave', function() {
+            this.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.1)';
+        });
+        
+        // Entries select change
+        document.querySelector('.entries-select').addEventListener('change', function() {
+            showNotification('Tabel', `Menampilkan ${this.value} entri per halaman`);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validasi Absensi - ITB Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Inria+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: rgb(0, 106, 255);
+            --secondary-blue: #2d4a7c;
+            --accent-blue: #4299e1;
+            --light-blue: #90cdf4;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --info: #3182ce;
+            --purple: #805ad5;
+            --pink: #d53f8c;
+            --light-bg: #f0f1f3;
+            --white: #ffffff;
+            --gray-100: #f7fafc;
+            --gray-200: #edf2f7;
+            --gray-300: #e2e8f0;
+            --gray-400: #cbd5e0;
+            --gray-500: #a0aec0;
+            --gray-600: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --gray-900: #1a202c;
+            --text-dark: #262d33;
+            --mbkm-green: #2d9c7f;
+            --mbkm-light-green: #e6f7f2;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            height: 67px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-image {
+            width: 30px;
+            height: 30px;
+            border-radius: 15%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            color: white;
+            font-family: 'Inria Serif', serif;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        /* Search Bar */
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            margin: 0 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .search-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding: 6px 12px;
+            font-size: 14px;
+            color: white;
+            outline: none;
+        }
+        
+        /* Navbar Icons */
+        .navbar-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .navbar-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            position: relative;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-icon:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background-color: var(--danger);
+            color: white;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background-color: var(--success);
+            color: white;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        
+        .user-section:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-info-small {
+            text-align: right;
+        }
+        
+        .user-info-small p:first-child {
+            font-size: 10px;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .user-info-small p:last-child {
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .user-avatar-small {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--purple) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 231px;
+            background-color: var(--white);
+            border-right: 1px solid var(--gray-300);
+            margin-top: 67px;
+            padding: 20px 15px;
+            position: fixed;
+            height: calc(100vh - 67px);
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            z-index: 999;
+        }
+        
+        .sidebar-header {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-300);
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-menu {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(26, 54, 93, 0.2);
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .menu-section {
+            margin-bottom: 25px;
+        }
+        
+        .menu-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-family: 'Inria Serif', serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-left: 5px;
+            border-left: 3px solid var(--accent-blue);
+        }
+        
+        .menu-list {
+            list-style: none;
+        }
+        
+        .menu-item {
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-family: 'Inria Serif', serif;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+        
+        .menu-item:hover {
+            background-color: var(--gray-100);
+            color: var(--primary-blue);
+            transform: translateX(3px);
+        }
+        
+        .menu-item.active {
+            background: linear-gradient(135deg, rgba(66, 153, 225, 0.1) 0%, rgba(26, 54, 93, 0.1) 100%);
+            color: var(--primary-blue);
+            font-weight: 700;
+            border-left: 3px solid var(--accent-blue);
+        }
+        
+        .menu-item i {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+        
+        .menu-item.active i {
+            color: var(--accent-blue);
+        }
+        
+        .submenu {
+            list-style: none;
+            margin-left: 15px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .submenu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .submenu-item {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inria Serif', serif;
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+        
+        .submenu-item:hover {
+            background-color: var(--gray-100);
+            color: var(--primary-blue);
+            padding-left: 18px;
+        }
+        
+        .submenu-item.active {
+            background-color: var(--gray-100);
+            color: var(--mbkm-green);
+            font-weight: 600;
+        }
+        
+        /* Nested submenu for MBKM */
+        .nested-submenu {
+            list-style: none;
+            margin-left: 15px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .nested-submenu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .nested-submenu-item {
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-bottom: 3px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inria Serif', serif;
+            color: var(--gray-600);
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nested-submenu-item:hover {
+            background-color: var(--gray-100);
+            color: var(--primary-blue);
+            padding-left: 20px;
+        }
+        
+        .nested-submenu-item.active {
+            background-color: var(--gray-100);
+            color: var(--mbkm-green);
+            font-weight: 600;
+        }
+        
+        .nested-submenu-item i {
+            font-size: 10px;
+            width: 15px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 90px 30px 30px 30px;
+            margin-left: 231px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: var(--mbkm-green);
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .header-subtitle {
+            color: var(--gray-600);
+            font-size: 16px;
+            margin-top: 5px;
+        }
+        
+        /* Content Card */
+        .content-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--mbkm-green);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            color: var(--accent-blue);
+        }
+        
+        /* Table Container */
+        .table-container {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Table Controls */
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 20px 15px 20px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .entries-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+        
+        .entries-select {
+            padding: 5px 10px;
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            background-color: white;
+            color: var(--gray-700);
+            font-size: 14px;
+        }
+        
+        .search-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .search-control label {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            padding: 8px 12px;
+            gap: 8px;
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: var(--gray-700);
+            min-width: 200px;
+        }
+        
+        .search-box i {
+            color: var(--gray-500);
+            font-size: 14px;
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        .data-table thead {
+            background-color: var(--gray-100);
+        }
+        
+        .data-table th {
+            padding: 12px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-300);
+            white-space: nowrap;
+        }
+        
+        .data-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-700);
+            vertical-align: middle;
+        }
+        
+        .data-table tbody tr:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            color: white;
+            font-size: 13px;
+        }
+        
+        .action-btn.view {
+            background-color: var(--info);
+        }
+        
+        .action-btn.view:hover {
+            background-color: #2c5282;
+        }
+        
+        .action-btn.edit {
+            background-color: var(--success);
+        }
+        
+        .action-btn.edit:hover {
+            background-color: #2f855a;
+        }
+        
+        .action-btn.delete {
+            background-color: var(--danger);
+        }
+        
+        .action-btn.delete:hover {
+            background-color: #c53030;
+        }
+        
+        .action-btn i {
+            font-size: 12px;
+        }
+        
+        /* No Data Message */
+        .no-data-row {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .no-data-row td {
+            padding: 40px 20px;
+            color: var(--gray-500);
+            font-size: 16px;
+            border-bottom: none;
+        }
+        
+        .no-data-row i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--gray-300);
+            display: block;
+        }
+        
+        /* Table Footer */
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--white);
+            border-top: 1px solid var(--gray-200);
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+        
+        .pagination-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .pagination-btn {
+            padding: 8px 12px;
+            background-color: var(--gray-200);
+            color: var(--gray-700);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            min-width: 80px;
+        }
+        
+        .pagination-btn:hover:not(:disabled) {
+            background-color: var(--gray-300);
+        }
+        
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray-600);
+            font-size: 14px;
+            border-top: 1px solid var(--gray-300);
+            margin-top: 30px;
+        }
+        
+        .system-info {
+            font-size: 12px;
+            margin-top: 5px;
+            color: var(--gray-500);
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 100%;
+                position: static;
+                height: auto;
+                margin-top: 67px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .table-controls {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .search-control {
+                width: 100%;
+            }
+            
+            .search-box {
+                flex: 1;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .table-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .navbar-content {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px;
+            }
+            
+            .search-bar {
+                order: 3;
+                max-width: 100%;
+                margin: 10px 0 0 0;
+            }
+            
+            .content-card {
+                padding: 20px;
+            }
+            
+            .data-table th, .data-table td {
+                padding: 10px 12px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo-section">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.p-4aEYAAatmMvMknoOVgfAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo ITB" class="logo-image">
+                <span class="logo-text">SIAKAD ITB</span>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Cari informasi absensi...">
+            </div>
+            
+            <!-- Navbar Icons -->
+            <div class="navbar-icons">
+                <!-- Notification Icon -->
+                <div class="navbar-icon" id="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <div class="notification-badge">3</div>
+                </div>
+                
+                <!-- Message Icon -->
+                <div class="navbar-icon" id="message-icon">
+                    <i class="fas fa-envelope"></i>
+                    <div class="message-badge">5</div>
+                </div>
+                
+                <!-- Settings Icon -->
+                <div class="navbar-icon" id="settings-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+            </div>
+            
+            <!-- User Section -->
+            <div class="user-section" id="user-menu">
+                <div class="user-info-small">
+                    <p>Dosen</p>
+                    <p>Dr. Andi Wijaya</p>
+                </div>
+                <div class="user-avatar-small">AW</div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="dashboard-menu">
+                    <a href="halaman_dashboard.html" style="text-decoration: none; color: inherit;">
+                        <span><i class="fas fa-tachometer-alt"></i> Dashboard</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-title">Data Diri</div>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a href="data diri.html" style="text-decoration: none; color: inherit; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                            <span><i class="fas fa-user-circle"></i> Data Diri</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-title">Akademik</div>
+                <ul class="menu-list">
+                    <li class="menu-item" id="akademik-menu">
+                        <span><i class="fas fa-graduation-cap"></i> Akademik</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </li>
+                    <ul class="submenu active" id="akademik-submenu">
+                        <li class="submenu-item">
+                            <a href="pengajuan krs.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-file-import"></i> Pengajuan KRS
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="pendaftaran sp.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-edit"></i> Pendaftaran SP
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="lihat krs.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-eye"></i> Lihat KRS
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="rekap absensi.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-clipboard-list"></i> Rekap Absen Kuliah
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="lihat khs.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-chart-bar"></i> Lihat KHS
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="sejarah nilai.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-history"></i> Sejarah Nilai
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="jadwal ujian.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-calendar-check"></i> Jadwal Ujian
+                            </a>
+                        </li>
+                        <li class="submenu-item" id="program-mbkm-menu">
+                            <a href="pendaftaran mbkm.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-globe-asia"></i> Program MBKM
+                            </a>
+                            <i class="fas fa-chevron-down"></i>
+                        </li>
+                        <!-- NESTED SUBMENU untuk MBKM -->
+                        <ul class="nested-submenu" id="mbkm-submenu">
+                            <li class="nested-submenu-item">
+                                <a href="pendaftaran mbkm.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fas fa-paper-plane"></i> Pendaftaran MBKM
+                                </a>
+                            </li>
+                            <li class="nested-submenu-item">
+                                <a href="riwayat pendaftaran.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fas fa-history"></i> Riwayat Pendaftaran
+                                </a>
+                            </li>
+                        </ul>
+                    </ul>
+                </ul>
+            </div>
+            
+            <!-- Menu Layanan Lain -->
+            <div class="menu-section">
+                <div class="menu-title">Layanan Lain</div>
+                <ul class="menu-list">
+                    <li class="menu-item" id="layanan-menu">
+                        <span><i class="fas fa-concierge-bell"></i> Layanan Lain</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </li>
+                    <ul class="submenu active" id="layanan-submenu">
+                        <li class="submenu-item">
+                            <a href="kalender akademik.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-calendar-alt"></i> Kalender Akademik
+                            </a>
+                        </li>
+                        <li class="submenu-item active">
+                            <a href="validasi anbensi.html" style="text-decoration: none; color: inherit; display: block;">
+                                <i class="fas fa-clipboard-check"></i> Validasi Absensi
+                            </a>
+                        </li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div>
+                    <h1>Validasi Absensi</h1>
+                    <p class="header-subtitle">Data Absensi Meminta Validasi</p>
+                </div>
+            </div>
+            
+            <!-- Content Card -->
+            <div class="content-card">
+                <h2 class="card-title">
+                    <i class="fas fa-clipboard-check"></i> Data Absensi Meminta Validasi
+                </h2>
+                
+                <!-- Table Container -->
+                <div class="table-container">
+                    <!-- Table Controls -->
+                    <div class="table-controls">
+                        <div class="entries-control">
+                            <span>Show</span>
+                            <select class="entries-select" id="entries-select">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                            <span>entries</span>
+                        </div>
+                        
+                        <div class="search-control">
+                            <label>Search:</label>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-input" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Table -->
+                    <table class="data-table" id="absensi-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Aksi</th>
+                                <th>Tgl. Pengajuan</th>
+                                <th>Nama Dosen</th>
+                                <th>Matkul</th>
+                                <th>Kelas</th>
+                                <th>Pertemuan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="absensi-table-body">
+                            <!-- Data akan dimuat di sini -->
+                        </tbody>
+                    </table>
+                    
+                    <!-- Table Footer -->
+                    <div class="table-footer">
+                        <div class="pagination-info">
+                            Showing <span id="start-entry">0</span> to <span id="end-entry">0</span> of <span id="total-entries">0</span> entries
+                        </div>
+                        
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" id="prev-btn" disabled>
+                                Previous
+                            </button>
+                            <button class="pagination-btn" id="next-btn" disabled>
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p>© 2023 Sistem Informasi Akademik ITB Tuban. Sistem validasi absensi versi 2.0</p>
+                <p class="system-info">Siakad Versi 1.1 Development: ITBT</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Sample data for the table
+        const absensiData = [];
+        
+        // Current state
+        let currentPage = 1;
+        let entriesPerPage = 10;
+        let searchQuery = '';
+        
+        // DOM Ready
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMenu();
+            initializeEventListeners();
+            loadTableData();
+        });
+        
+        // Initialize menu functionality
+        function initializeMenu() {
+            // Toggle submenu akademik
+            const akademikMenu = document.getElementById('akademik-menu');
+            if (akademikMenu) {
+                akademikMenu.addEventListener('click', function() {
+                    const submenu = document.getElementById('akademik-submenu');
+                    const icon = this.querySelector('.fa-chevron-down, .fa-chevron-up');
+                    
+                    submenu.classList.toggle('active');
+                    
+                    if (icon.classList.contains('fa-chevron-down')) {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            }
+            
+            // Toggle nested submenu for MBKM
+            const programMbkmMenu = document.getElementById('program-mbkm-menu');
+            if (programMbkmMenu) {
+                programMbkmMenu.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const nestedSubmenu = document.getElementById('mbkm-submenu');
+                    const icon = this.querySelector('.fa-chevron-down, .fa-chevron-up');
+                    
+                    nestedSubmenu.classList.toggle('active');
+                    
+                    if (icon.classList.contains('fa-chevron-down')) {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            }
+            
+            // Toggle submenu layanan
+            const layananMenu = document.getElementById('layanan-menu');
+            if (layananMenu) {
+                layananMenu.addEventListener('click', function() {
+                    const submenu = document.getElementById('layanan-submenu');
+                    const icon = this.querySelector('.fa-chevron-down, .fa-chevron-up');
+                    
+                    submenu.classList.toggle('active');
+                    
+                    if (icon.classList.contains('fa-chevron-down')) {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            }
+            
+            // Highlight active menu
+            const activeMenu = document.querySelector('.submenu-item.active');
+            if (activeMenu) {
+                activeMenu.style.backgroundColor = 'var(--gray-100)';
+                activeMenu.style.color = 'var(--mbkm-green)';
+                activeMenu.style.fontWeight = '600';
+            }
+        }
+        
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Entries select
+            document.getElementById('entries-select').addEventListener('change', function() {
+                entriesPerPage = parseInt(this.value);
+                currentPage = 1;
+                loadTableData();
+            });
+            
+            // Search input
+            document.getElementById('search-input').addEventListener('input', function() {
+                searchQuery = this.value.toLowerCase();
+                currentPage = 1;
+                loadTableData();
+            });
+            
+            // Pagination buttons
+            document.getElementById('prev-btn').addEventListener('click', goToPrevPage);
+            document.getElementById('next-btn').addEventListener('click', goToNextPage);
+            
+            // Navbar icons
+            document.getElementById('settings-icon').addEventListener('click', function() {
+                alert('Menu pengaturan akan segera tersedia.');
+            });
+            
+            document.getElementById('user-menu').addEventListener('click', function() {
+                alert('Membuka halaman profil pengguna...');
+            });
+        }
+        
+        // Load table data
+        function loadTableData() {
+            const tableBody = document.getElementById('absensi-table-body');
+            
+            // Filter data based on search query
+            let filteredData = absensiData;
+            if (searchQuery) {
+                filteredData = absensiData.filter(item => 
+                    (item.namaDosen && item.namaDosen.toLowerCase().includes(searchQuery)) ||
+                    (item.matkul && item.matkul.toLowerCase().includes(searchQuery)) ||
+                    (item.kelas && item.kelas.toLowerCase().includes(searchQuery)) ||
+                    (item.pertemuan && item.pertemuan.toLowerCase().includes(searchQuery))
+                );
+            }
+            
+            // Calculate pagination
+            const totalEntries = filteredData.length;
+            const totalPages = Math.ceil(totalEntries / entriesPerPage);
+            const startIndex = (currentPage - 1) * entriesPerPage;
+            const endIndex = Math.min(startIndex + entriesPerPage, totalEntries);
+            const pageData = filteredData.slice(startIndex, endIndex);
+            
+            tableBody.innerHTML = '';
+            
+            if (pageData.length === 0) {
+                // Show "No data available" message
+                const row = document.createElement('tr');
+                row.className = 'no-data-row';
+                row.innerHTML = `
+                    <td colspan="7">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>No data available in table</h3>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            } else {
+                pageData.forEach((item, index) => {
+                    const row = document.createElement('tr');
+                    
+                    // Format tanggal
+                    const formattedDate = item.tanggal ? new Date(item.tanggal).toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric'
+                    }) : '';
+                    
+                    row.innerHTML = `
+                        <td>${startIndex + index + 1}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn view" onclick="viewAbsensi(${item.id})" title="Lihat">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="action-btn edit" onclick="editAbsensi(${item.id})" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteAbsensi(${item.id})" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                        <td>${formattedDate}</td>
+                        <td>${item.namaDosen || ''}</td>
+                        <td>${item.matkul || ''}</td>
+                        <td>${item.kelas || ''}</td>
+                        <td>${item.pertemuan || ''}</td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+            }
+            
+            updatePaginationInfo(totalEntries, startIndex + 1, endIndex, totalPages);
+        }
+        
+        // View absensi
+        function viewAbsensi(id) {
+            const item = absensiData.find(item => item.id === id);
+            if (!item) return;
+            
+            alert(`Detail Absensi:\n\nNama Dosen: ${item.namaDosen || '-'}\nMata Kuliah: ${item.matkul || '-'}\nKelas: ${item.kelas || '-'}\nPertemuan: ${item.pertemuan || '-'}\nTanggal: ${item.tanggal || '-'}`);
+        }
+        
+        // Edit absensi
+        function editAbsensi(id) {
+            alert(`Edit absensi dengan ID: ${id}\nFitur edit akan segera tersedia.`);
+        }
+        
+        // Delete absensi
+        function deleteAbsensi(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data absensi ini?')) {
+                alert(`Absensi dengan ID: ${id} akan dihapus.\nFitur hapus akan segera tersedia.`);
+            }
+        }
+        
+        // Update pagination info
+        function updatePaginationInfo(totalEntries, startEntry, endEntry, totalPages) {
+            document.getElementById('start-entry').textContent = startEntry;
+            document.getElementById('end-entry').textContent = endEntry;
+            document.getElementById('total-entries').textContent = totalEntries;
+            
+            // Update pagination buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages || totalEntries === 0;
+        }
+        
+        // Go to previous page
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                loadTableData();
+            }
+        }
+        
+        // Go to next page
+        function goToNextPage() {
+            const totalEntries = absensiData.length;
+            const totalPages = Math.ceil(totalEntries / entriesPerPage);
+            
+            if (currentPage < totalPages) {
+                currentPage++;
+                loadTableData();
+            }
+        }
+    </script>
+</body>
+</html>

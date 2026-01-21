@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAKAD Online - ITB Tuban</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            padding: 15px;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 650px;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Left Panel */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            padding: 35px 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.06;
+        }
+
+        /* Logo ITB */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .itb-logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            color: #1E40AF;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .institution-name {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .institution-location {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-top: 3px;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.25);
+            margin: 20px 0;
+            width: 50px;
+        }
+
+        .system-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* QR/Barcode Scanner Section */
+        .scanner-section {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .scanner-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .scanner-box {
+            width: 180px;
+            height: 180px;
+            background: white;
+            border-radius: 10px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #1E40AF;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scanner-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .scanner-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #3B82F6;
+        }
+
+        .scanner-text {
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #3B82F6;
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+            50% {
+                top: 177px;
+            }
+            100% {
+                top: 0;
+            }
+        }
+
+        .scanner-instruction {
+            font-size: 12px;
+            text-align: center;
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+
+        /* SIAKAD Online Text */
+        .siakad-title {
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .siakad-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .siakad-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .motto-section {
+            margin-top: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .motto-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #FBBF24;
+        }
+
+        .motto-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Right Panel */
+        .right-panel {
+            flex: 1;
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-text {
+            font-size: 13px;
+            color: #64748B;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .welcome-text strong {
+            color: #1E40AF;
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1E40AF;
+            margin-bottom: 25px;
+        }
+
+        /* Form Styles */
+        .login-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3B82F6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #DCFCE7;
+            border: 1px solid #86EFAC;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .success-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .success-icon {
+            color: #22C55E;
+            font-size: 14px;
+        }
+
+        .success-text {
+            font-weight: 600;
+            color: #166534;
+            font-size: 13px;
+        }
+
+        .cloudflare-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: #64748B;
+            margin-top: 6px;
+        }
+
+        .cloudflare-logo {
+            font-weight: 700;
+            color: #F97316;
+        }
+
+        .privacy-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Button Styles */
+        .login-button {
+            width: 100%;
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #3B82F6;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-password:hover {
+            color: #1E40AF;
+            text-decoration: underline;
+        }
+
+        /* Security Reminder */
+        .security-reminder {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .security-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #DC2626;
+            margin-bottom: 10px;
+        }
+
+        .security-content {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        /* Scanner Modal */
+        .scanner-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1E40AF;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #64748B;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .camera-preview {
+            width: 300px;
+            height: 300px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .camera-frame {
+            width: 250px;
+            height: 250px;
+            border: 2px solid #3B82F6;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .camera-frame::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px dashed rgba(59, 130, 246, 0.5);
+            border-radius: 4px;
+        }
+
+        .scanning-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #3B82F6, transparent);
+            animation: scanning 2s linear infinite;
+        }
+
+        @keyframes scanning {
+            0% {
+                top: 0;
+            }
+            100% {
+                top: 100%;
+            }
+        }
+
+        .modal-instructions {
+            font-size: 14px;
+            color: #64748B;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .modal-button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-button.primary {
+            background: #3B82F6;
+            color: white;
+        }
+
+        .modal-button.secondary {
+            background: #f1f5f9;
+            color: #64748B;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 11px;
+            color: #64748B;
+            padding-top: 15px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-container {
+                max-width: 900px;
+            }
+            
+            .scanner-box {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .camera-preview {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .left-panel, .right-panel {
+                padding: 25px 20px;
+            }
+            
+            .left-panel {
+                padding-bottom: 25px;
+            }
+            
+            .scanner-section {
+                margin: 20px auto;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .left-panel, .right-panel {
+                padding: 20px 15px;
+            }
+            
+            .siakad-text {
+                font-size: 24px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Input Icon Styling */
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .input-icon:hover {
+            color: #64748B;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container fade-in">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div>
+                <div class="logo-section">
+                    <div class="itb-logo">
+                        ITB
+                    </div>
+                    <div class="logo-text">
+                        <div class="institution-name">INSTITUT TEKNOLOGI DAN BISNIS</div>
+                        <div class="institution-location">TUBAN</div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="system-name">
+                    Sistem Informasi Akademik
+                </div>
+
+                <!-- QR/Barcode Scanner Section -->
+                <div class="scanner-section">
+                    <div class="scanner-title">Scan Barcode Ujian</div>
+                    <div class="scanner-box" id="openScanner">
+                        <div class="scan-line"></div>
+                        <i class="fas fa-qrcode scanner-icon"></i>
+                        <div class="scanner-text">Klik untuk Scan<br>Barcode Ujian</div>
+                    </div>
+                    <div class="scanner-instruction">
+                        Gunakan untuk presensi dan validasi ujian
+                    </div>
+                </div>
+
+                <div class="siakad-title">
+                    <div class="siakad-text">SIAKAD Online</div>
+                    <div class="siakad-subtitle">Sistem Informasi Akademik Terpadu</div>
+                </div>
+            </div>
+
+            <div class="motto-section">
+                <div class="motto-title">THE CHANGE MAKER</div>
+                <div class="motto-subtitle">ASSEMBLY HERE</div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="welcome-text">
+                <strong>Masuk untuk menggunakan SIAKAD ITB Tuban</strong>
+            </div>
+
+            <h2 class="form-title">Masuk</h2>
+
+            <form class="login-form" id="loginForm">
+                <!-- Username -->
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" placeholder="23-0101-528" id="username" required>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-with-icon">
+                        <input type="password" class="form-input" placeholder="*********" id="password" required>
+                        <span class="input-icon" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message">
+                    <div class="success-header">
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <span class="success-text">Success!</span>
+                    </div>
+                    <div class="cloudflare-section">
+                        <span class="cloudflare-logo">CLOUDFLARE</span>
+                        <div class="privacy-links">
+                            <span>Privacy</span>
+                            <span>•</span>
+                            <span>Terms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Login Button -->
+              <button type="button" class="login-button" onclick="window.location.href='dashboard.html'">
+    Login
+</button>
+
+
+                <!-- Forgot Password -->
+                <a href="#" class="forgot-password">
+                    Lupa Password?
+                </a>
+            </form>
+
+            <!-- Security Reminder -->
+            <div class="security-reminder">
+                <h3 class="security-title">Himbauan, Selalu Logout dan Ganti Kata Sandi Secara Berkala</h3>
+                <p class="security-content">
+                    Pastikan untuk melindungi data Anda dengan keluar dari sistem setelah selesai menggunakannya.
+                </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>© 2025 SIAKAD Online - Institut Teknologi dan Bisnis Tuban</p>
+                <p style="margin-top: 5px; opacity: 0.8;">v2.0 • Terakhir diperbarui: Januari 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scanner Modal -->
+    <div class="scanner-modal" id="scannerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Scan Barcode Ujian</h3>
+                <button class="close-modal" id="closeScanner">&times;</button>
+            </div>
+            
+            <div class="camera-preview">
+                <div class="camera-frame">
+                    <div class="scanning-animation"></div>
+                </div>
+            </div>
+            
+            <p class="modal-instructions">
+                Arahkan kamera ke barcode ujian. Pastikan barcode berada dalam area pemindaian.
+            </p>
+            
+            <div class="modal-actions">
+                <button class="modal-button secondary" id="switchCamera">
+                    <i class="fas fa-camera-rotate"></i> Ganti Kamera
+                </button>
+                <button class="modal-button primary" id="simulateScan">
+                    <i class="fas fa-camera"></i> Simulasi Scan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle eye icon
+            const eyeIcon = this.querySelector('i');
+            if (type === 'password') {
+                eyeIcon.className = 'fas fa-eye';
+            } else {
+                eyeIcon.className = 'fas fa-eye-slash';
+            }
+        });
+
+        // Scanner Modal
+        const scannerModal = document.getElementById('scannerModal');
+        const openScanner = document.getElementById('openScanner');
+        const closeScanner = document.getElementById('closeScanner');
+        const simulateScan = document.getElementById('simulateScan');
+        const switchCamera = document.getElementById('switchCamera');
+
+        // Open scanner modal
+        openScanner.addEventListener('click', function() {
+            scannerModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Close scanner modal
+        closeScanner.addEventListener('click', function() {
+            scannerModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        scannerModal.addEventListener('click', function(e) {
+            if (e.target === scannerModal) {
+                scannerModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Simulate barcode scan
+        simulateScan.addEventListener('click', function() {
+            // Show scanning animation
+            const scanningAnimation = document.querySelector('.scanning-animation');
+            scanningAnimation.style.animation = 'none';
+            
+            // Simulate scanning
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memindai...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                // Success simulation
+                showNotification('Barcode berhasil dipindai! Data ujian dimuat...', 'success');
+                
+                // Reset button
+                this.innerHTML = '<i class="fas fa-camera"></i> Simulasi Scan';
+                this.disabled = false;
+                scanningAnimation.style.animation = 'scanning 2s linear infinite';
+                
+                // Show result after delay
+                setTimeout(() => {
+                    showBarcodeResult();
+                }, 1000);
+            }, 2000);
+        });
+
+        // Switch camera (simulation)
+        switchCamera.addEventListener('click', function() {
+            showNotification('Mengganti ke kamera depan...', 'info');
+            setTimeout(() => {
+                showNotification('Kamera depan diaktifkan', 'success');
+            }, 500);
+        });
+
+        // Show barcode scan result
+        function showBarcodeResult() {
+            const barcodeData = [
+                'Kode Ujian: UJ-2025-ITB-001',
+                'Mata Kuliah: Pemrograman Web',
+                'Tanggal: 15 Januari 2025',
+                'Waktu: 08:00 - 10:00',
+                'Ruang: Lab. Komputer 301'
+            ];
+            
+            const message = `✅ Barcode berhasil dipindai!\n\n${barcodeData.join('\n')}`;
+            alert(message);
+            
+            // Close modal after showing result
+            setTimeout(() => {
+                scannerModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 1000);
+        }
+
+        // Form Submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                alert('Harap isi username dan password');
+                return;
+            }
+            
+            // Simulasi loading
+            const button = this.querySelector('.login-button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            button.disabled = true;
+            
+            // Validasi format NIM
+            const nimPattern = /^\d{2}-\d{4}-\d{3}$/;
+            if (!nimPattern.test(username)) {
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    alert('Format NIM salah. Gunakan format: XX-XXXX-XXX');
+                    document.getElementById('username').focus();
+                }, 1000);
+                return;
+            }
+            
+            // Simulasi login
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                // Update success message
+                const successText = document.querySelector('.success-text');
+                successText.innerHTML = `Success! Login berhasil untuk ${username}`;
+                
+                // Show notification
+                showNotification(`Selamat datang, ${username}! Mengarahkan ke dashboard...`, 'success');
+                
+                // Simulasi redirect
+                setTimeout(() => {
+                    // window.location.href = 'Dashboard Mahasiswa - ITB Tuban.';
+                    console.log('Redirecting to dashboard...');
+                }, 1500);
+            }, 2000);
+        });
+        
+        // Forgot Password
+        document.querySelector('.forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            
+            if (!username) {
+                alert('Masukkan username/NIM terlebih dahulu');
+                document.getElementById('username').focus();
+                return;
+            }
+            
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            
+            setTimeout(() => {
+                this.innerHTML = 'Lupa Password?';
+                showNotification(`Link reset password telah dikirim ke email ${username}@itbtuban.ac.id`, 'info');
+            }, 1500);
+        });
+        
+        // Notification Function
+        function showNotification(message, type) {
+            // Remove existing notification
+            const existing = document.querySelector('.notification-toast');
+            if (existing) existing.remove();
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification-toast ${type}`;
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle'
+            };
+            
+            notification.innerHTML = `
+                <i class="fas ${icons[type]}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Add styles
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#DCFCE7' : type === 'error' ? '#FEE2E2' : '#E0F2FE'};
+                color: ${type === 'success' ? '#166534' : type === 'error' ? '#991B1B' : '#0C4A6E'};
+                padding: 12px 20px;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                border: 1px solid ${type === 'success' ? '#86EFAC' : type === 'error' ? '#FCA5A5' : '#7DD3FC'};
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            // Add keyframe animation
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Auto focus on username
+        document.getElementById('username').focus();
+        
+        // Initial notification
+        setTimeout(() => {
+            showNotification('Selamat datang di SIAKAD ITB Tuban', 'info');
+        }, 1000);
+    </script>
+</body>
+</html>
